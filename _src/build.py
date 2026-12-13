@@ -466,7 +466,7 @@ document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('cli
 // waitlist
 var f=document.getElementById('waitlist');
 f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.sms_opt_in=!!f.querySelector('#f-sms').checked;d.site_lang=document.documentElement.lang;
-try{posthog.identify(d.email,{email:d.email,name:d.name,business:d.business,phone:d.phone,leads_per_month:d.leads_per_month,sms_opt_in:d.sms_opt_in,site_lang:d.site_lang});posthog.capture('waitlist_signup',d);}catch(err){}
+try{posthog.capture('waitlist_signup',{leads_per_month:String(d.leads_per_month||'').slice(0,20),sms_opt_in:d.sms_opt_in,site_lang:d.site_lang,has_business:!!d.business});}catch(err){}
 var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent=f.dataset.done;document.getElementById('waitlist-ok').style.display='block';});
 document.querySelectorAll('a[href="#audit"]').forEach(function(a){a.addEventListener('click',function(){try{posthog.capture('cta_click',{label:a.textContent.trim()});}catch(err){}});});
 })();
