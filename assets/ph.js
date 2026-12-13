@@ -63,6 +63,33 @@
   }
   // TRAFFIC-SOURCE:END
 
+  // URL-SCRUB:BEGIN
+  var KEEP_PARAMS = /^(utm_(source|medium|campaign|content|term)|lang)$/;
+  var URL_PROPS = ['$current_url', '$referrer', '$initial_referrer', '$initial_current_url', '$session_entry_url', '$session_entry_referrer'];
+  // Our own URLs lose every query parameter except utm_* and lang (no login tokens, codes or ids leave the browser).
+  function cleanUrl(url, ownHost) {
+    if (typeof url !== 'string' || (url.indexOf('?') < 0 && url.indexOf('#') < 0)) return url;
+    try {
+      var u = new URL(url);
+      if (!/(^|\.)prosbros\.app$/.test(u.hostname) && !(ownHost && u.hostname === ownHost)) return url;
+      var keep = new URLSearchParams();
+      u.searchParams.forEach(function (v, k) { if (KEEP_PARAMS.test(k)) keep.append(k, v); });
+      var qs = keep.toString();
+      return u.origin + u.pathname + (qs ? '?' + qs : '');
+    } catch (e) { return url.split(/[?#]/)[0]; }
+  }
+  function scrubEvent(ev, ownHost) {
+    if (!ev) return ev;
+    var fix = function (o) {
+      if (!o || typeof o !== 'object') return;
+      for (var i = 0; i < URL_PROPS.length; i++) if (typeof o[URL_PROPS[i]] === 'string') o[URL_PROPS[i]] = cleanUrl(o[URL_PROPS[i]], ownHost);
+    };
+    fix(ev.properties); fix(ev.$set); fix(ev.$set_once);
+    if (ev.properties) { fix(ev.properties.$set); fix(ev.properties.$set_once); }
+    return ev;
+  }
+  // URL-SCRUB:END
+
   var EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
   var PHONE = /\+?\d[\d\s().-]{8,}\d/;
   function maskText(text, el) {
@@ -106,7 +133,9 @@
     person_profiles: 'identified_only',
     capture_exceptions: true,
     cross_subdomain_cookie: true,
-    session_recording: { maskAllInputs: true, maskTextSelector: '*', maskTextFn: maskText },
+    session_recording: { maskAllInputs: true, maskTextSelector: '*', maskTextFn: maskText, recordHeaders: false, recordBody: false },
+    enable_recording_console_log: false,
+    before_send: function (ev) { try { return scrubEvent(ev, location.hostname); } catch (e) { return ev; } },
     enable_heatmaps: true,
     capture_dead_clicks: true,
   });
