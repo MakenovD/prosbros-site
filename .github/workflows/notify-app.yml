@@ -1,0 +1,29 @@
+name: Update landing on the server
+
+# After a push to main, asks MakenovD/prosbros to run its "Deploy landing" workflow, which copies this
+# site to the ProsBros server (prosbros.app is served from there once the domain is switched; see
+# docs/PROD_DOMAIN.md in MakenovD/prosbros). GitHub Pages keeps deploying as before.
+# Needs the secret APP_DISPATCH_TOKEN: a fine-grained token for MakenovD/prosbros with
+# "Contents: Read and write". Without it this does nothing and the server picks up changes within an hour.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping MakenovD/prosbros
+        env:
+          GH_TOKEN: ${{ secrets.APP_DISPATCH_TOKEN }}
+          APP_REPO: ${{ vars.APP_REPO || 'MakenovD/prosbros' }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::APP_DISPATCH_TOKEN is not set: the server picks up this change within an hour."
+            exit 0
+          fi
+          gh api "repos/$APP_REPO/dispatches" -f event_type=site-updated
+          echo "Asked $APP_REPO to deploy the landing"
