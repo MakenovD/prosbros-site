@@ -16,7 +16,7 @@ CSS_ADD = """
 
 
 def page(L):
-    h = head(L).replace("site_version:'v2'", "site_version:'v4'").replace('site.css?v=2', 'site.css?v=4')
+    h = head(L).replace("site_version:'v2'", "site_version:'v4'").replace("landing_variant:'v2'", "landing_variant:'v4'").replace('site.css?v=2', 'site.css?v=4')
     b = body(L)
     X = EXTRA[L['code']]
     b = b.replace('<p class="wrap src">', f'<p class="wrap bridge">{L["bridge"]}</p><p class="wrap src">', 1)

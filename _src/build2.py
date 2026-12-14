@@ -518,8 +518,8 @@ def head(L):
 <link rel="stylesheet" href="/assets/site.css?v=2">
 <script>(function(d){{d.className+=' js fl';var done=function(){{d.className=d.className.replace(' fl','');}};if(document.fonts&&document.fonts.ready){{document.fonts.ready.then(done);}}setTimeout(done,900);}})(document.documentElement);</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{ph_snippet()}
-<script>posthog.register({{site_lang:'{L['code']}',site_version:'v2'}});</script>
+<script src="/assets/ph.js?v=1"></script>
+<script>posthog.register({{site_lang:'{L['code']}',site_version:'v2'}});posthog.register_once({{landing_variant:'v2'}});</script>
 </head>
 <body>
 '''
@@ -660,7 +660,6 @@ var ref=null;
 try{var m=location.search.match(/[?&]ref=([a-z0-9_-]{2,32})/i);if(m){ref=m[1].toLowerCase();try{localStorage.setItem('pb_ref',ref);}catch(e){}}else{try{ref=localStorage.getItem('pb_ref');}catch(e){}}}catch(e){}
 window.PB_REF=ref;
 if(ref){
- try{posthog.register({ref:ref});}catch(e){}
  document.querySelectorAll('.lang a').forEach(function(a){try{var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',ref);a.setAttribute('href',u.pathname+u.search);}catch(e){}});
  var P=PARTNERS[ref];
  if(P){var lg=(document.documentElement.lang||'en').slice(0,2),bn=document.createElement('div');bn.className='refbar';bn.setAttribute('role','note');bn.textContent=(RT[lg]||RT.en).replace('{n}',P.n).replace('{b}',P.b);document.body.insertBefore(bn,document.body.firstChild);}
@@ -704,7 +703,6 @@ new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting&&e[0].bounding
 new IntersectionObserver(function(e){auditIn=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -30% 0px'}).observe(audit);}
 // language menu
 document.addEventListener('click',function(e){document.querySelectorAll('.lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
-document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{posthog.capture('language_switch',{to:a.dataset.lang});}catch(err){}});});
 // waitlist
 var f=document.getElementById('waitlist');
 f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.sms_opt_in=!!f.querySelector('#f-sms').checked;d.site_lang=document.documentElement.lang;
@@ -712,9 +710,8 @@ var payload=new URLSearchParams();Object.keys(d).forEach(function(k){payload.app
 if(window.SIGNUP_URL&&!d.website){try{fetch(window.SIGNUP_URL,{method:'POST',mode:'no-cors',body:payload,keepalive:true});}catch(err){}}
 if(d.website){return;}
 delete d.website;
-try{posthog.identify(d.email,{email:d.email,name:d.name,business:d.business,phone:d.phone,leads_per_month:d.leads_per_month,sms_opt_in:d.sms_opt_in,site_lang:d.site_lang});posthog.capture('waitlist_signup',d);}catch(err){}
+try{posthog.capture('waitlist_signup',{leads_per_month:String(d.leads_per_month||'').slice(0,20),sms_opt_in:d.sms_opt_in,site_lang:d.site_lang,has_business:!!d.business,partner:!!ref});}catch(err){}
 var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent=f.dataset.done;document.getElementById('waitlist-ok').style.display='block';});
-document.querySelectorAll('a[href="#audit"]').forEach(function(a){a.addEventListener('click',function(){try{posthog.capture('cta_click',{label:a.textContent.trim()});}catch(err){}});});
 })();
 </script>"""
 
