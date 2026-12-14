@@ -39,7 +39,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <a href="/#audit" style="background: #111827; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600">Check my leads free</a></nav></header>
 <main style="max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; font-size: 16px; line-height: 1.7">
 <h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; margin: 0 0 8px">Privacy Policy</h1>
-<p style="color: #4B5563; margin: 0 0 24px">Last updated: December 14, 2026</p>
+<p style="color: #4B5563; margin: 0 0 24px">Last updated: December 15, 2026</p>
 <p>ProsBros ("we", "us") is a service of Flowsell, Inc. It helps home-service professionals ("pros") answer and follow up with their customers. This policy explains what we collect, why, and the choices you have.</p>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">What we collect</h2>
 <ul>
@@ -58,15 +58,32 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <p>We do not sell personal information, and we do not use one pro's customer data for any other pro or for our own marketing.</p>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">AI-drafted replies</h2>
 <p>ProsBros can use an AI model to write the replies and follow-ups it sends in a pro's name. To draft a reply, we send the AI provider only what the reply needs: the pro's business name (and first name, only if the pro chooses to sign replies with it) and service category, the pro's prices, notes and reply settings (work days and hours, earliest booking time, service area, things never to promise, tone), the customer's request and answers to Thumbtack's request questions (we keep those answers only for this), the customer's first name, city, state and ZIP code, and the messages in that conversation. We remove phone numbers and email addresses from that text first, and we never send the last name Thumbtack gives us.</p>
-<p>We use OpenRouter to reach the model provider (for example, Anthropic). We use this data only to draft replies for that pro. We send every request with OpenRouter's setting that routes it only to providers that do not collect or train on API data, and we do not allow our data to be used to train AI models. We keep a record of each AI request (which model, when, and how much text it used) to run and price the service, but not the text itself; it stays after a pro disconnects, without any link to the lead.</p>
+<p>The AI model is Anthropic's Claude, reached through the Claude API (see Service providers below). We use this data only to draft replies for that pro, and we do not allow it to be used to train AI models. We keep a record of each AI request (which model, when, and how much text it used) to run and price the service, but not the text itself; it stays after a pro disconnects, without any link to the lead.</p>
 <p>Every draft is checked before it goes out: for example, it may only quote prices from the pro's own price list, and only offer days from the pro's schedule, and we block contact details and links in drafted replies; if a draft fails a check, ProsBros sends the pro's standard message instead. During a pro's first week, if the pro has alerts turned on, the pro can review, edit or skip each first reply before it is sent.</p>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Text messages (SMS)</h2>
 <p>We send text messages only to people who agreed to receive them. <strong>ProsBros Alerts</strong> are texts to a pro about their own leads (for example, "a customer replied — your turn", "Bro's reply is ready to check" or "did you book this job?"). A pro turns them on by entering a mobile number and checking the consent box on the Alerts page of their ProsBros account; consent is not a condition of purchase. Message frequency varies with the pro's lead volume. Message and data rates may apply. Reply STOP to opt out at any time and HELP for help, or turn alerts off on the Alerts page.</p>
+<p>When you reply to a ProsBros alert by text, we send your reply to that customer on Thumbtack as your message, in your name; we do not keep the text of your reply, and replies like "Y", "N" or "T" only record whether you booked the job. Answering by text works only after you confirm your number with a code we text to it.</p>
 <p>We store the mobile number, the time of consent and opt-outs to deliver alerts and to prove consent. Mobile numbers, SMS opt-in data and consent are never shared with or sold to third parties or affiliates for marketing or promotional purposes; they are shared only with our SMS provider (Twilio) to deliver the messages.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Who we share data with</h2>
-<p>Service providers that help us run ProsBros — hosting, AI model providers that draft replies, messaging providers (such as Twilio), email delivery (Resend), payments (Stripe) and analytics (PostHog) — under contracts that limit their use of the data. We may also disclose information if required by law.</p>
+<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Service providers (sub-processors)</h2>
+<p>These companies process data for us only to run ProsBros, under contracts that limit their use of it. We may also disclose information if required by law.</p>
+<ul>
+<li><strong>Hetzner (US, Ashburn, Virginia):</strong> hosts our servers and database.</li>
+<li><strong>Anthropic (Claude API):</strong> drafts replies. To write a reply, we send the job details, the customer's first name and the conversation to Anthropic's Claude API. Anthropic processes this only to return the reply and does not use API data to train its models by default. We never send customer last names, phone numbers or e-mail addresses.</li>
+<li><strong>Stripe:</strong> payments and billing. Card details go to Stripe; we never store full card numbers.</li>
+<li><strong>Twilio:</strong> sends ProsBros Alerts texts to the pro and receives the pro's text replies. Alert texts can name the customer's first name and the job, never the customer's messages.</li>
+<li><strong>Resend:</strong> sends our e-mails, such as login codes and e-mail alerts.</li>
+<li><strong>PostHog (US):</strong> product analytics, with masking. It gets an internal account ID, never names, e-mail addresses, phone numbers or customer messages, and form fields and customer details are hidden in the browser before anything is sent (see What we collect).</li>
+<li><strong>Backups:</strong> an encrypted backup storage provider in the US. Backups are encrypted before they leave our server and are deleted after 5 days.</li>
+</ul>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Retention and deletion</h2>
-<p>We keep data while an account is active. When a pro disconnects Thumbtack or closes the account, we delete the data we received from Thumbtack and the related customer data within 5 business days (ProsBros normally deletes it right away), except where the law requires us to keep it. Pros can disconnect ProsBros at any time from their Thumbtack account or from ours.</p>
+<ul>
+<li><strong>While you use ProsBros:</strong> we keep your account and the Thumbtack data we need to answer your leads.</li>
+<li><strong>Disconnect:</strong> when a pro disconnects Thumbtack (in ProsBros or in Thumbtack), we delete the data we received from Thumbtack and the related customer data right away, and always within 5 business days. We do the same when Thumbtack asks us to.</li>
+<li><strong>Lost access:</strong> if Thumbtack access ends and the pro does not reconnect within 3 days, we delete that data then.</li>
+<li><strong>Backups:</strong> copies in our encrypted backups are deleted after 5 days, so deleted data is gone from backups within 5 business days too.</li>
+<li><strong>Your account:</strong> disconnecting Thumbtack keeps your ProsBros account (login, settings, billing). To delete the account, email <a href="mailto:hello@prosbros.app">hello@prosbros.app</a>.</li>
+<li>We keep data longer only where the law requires it. Pros can disconnect ProsBros at any time from their Thumbtack account or from ours.</li>
+</ul>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Your rights</h2>
 <p>You can ask to access, correct or delete your personal information, including under the California Consumer Privacy Act. Email <a href="mailto:hello@prosbros.app">hello@prosbros.app</a> and we will respond within 30 days.</p>
 <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Security</h2>
