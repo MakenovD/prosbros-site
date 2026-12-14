@@ -23,10 +23,10 @@
 <meta name="twitter:title" content="Privacy Policy — ProsBros">
 <meta name="twitter:description" content="How ProsBros collects, uses and protects data for home-service pros and their customers.">
 <meta name="twitter:image" content="https://prosbros.app/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(/assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 html{scroll-behavior:smooth}body{margin:0;background:#F7F6F3}a{color:#C2410C}a:hover{color:#9A3412}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #FDBA74;outline-offset:2px}
 </style>
@@ -38,36 +38,37 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <a href="/" aria-label="ProsBros home"><img src="/assets/logo-notag.svg" alt="ProsBros" width="188" height="57" style="height: 40px; width: auto"></a>
 <a href="/#audit" style="background: #111827; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 10px; font-weight: 600">Check my leads free</a></nav></header>
 <main style="max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; font-size: 16px; line-height: 1.7">
-<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.1; margin: 0 0 8px">Privacy Policy</h1>
+<h1 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; margin: 0 0 8px">Privacy Policy</h1>
 <p style="color: #4B5563; margin: 0 0 24px">Last updated: December 15, 2026</p>
 <p>ProsBros ("we", "us") is a service of Flowsell, Inc. It helps home-service professionals ("pros") answer and follow up with their customers. This policy explains what we collect, why, and the choices you have.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">What we collect</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">What we collect</h2>
 <ul>
 <li><strong>Account info from pros:</strong> name, business name, email, phone, billing details (processed by Stripe; we never store full card numbers).</li>
 <li><strong>Sign-in:</strong> pros log in with Google or with a one-time code sent to their email. With Google we receive only the pro's name and verified email address. Login codes are sent through our email provider (Resend) and are stored only in scrambled form for 24 hours.</li>
 <li><strong>Thumbtack data you connect:</strong> when a pro connects Thumbtack through Thumbtack's official sign-in (OAuth), we receive the business name and ID, new leads that arrive after connecting (request details, city and ZIP, the customer's first name) and the messages in those conversations, as the pro authorizes. We also send the pro's replies and the business phone numbers the pro registers. We never receive or store Thumbtack passwords.</li>
-<li><strong>Customer contact info:</strong> names, messages and, where provided, phone numbers of the pro's customers, used only to communicate on that pro's behalf.</li>
+<li><strong>Lead data we keep:</strong> we store only the lead fields ProsBros uses to answer and follow up for that pro. We do not store customers' last names or phone numbers.</li>
 <li><strong>Product analytics:</strong> we use PostHog, Inc. to understand how the website and the ProsBros app are used: which pages are opened, which buttons are clicked, steps like connecting Thumbtack or Bro replying to a lead, browser and device type, and approximate location from the IP address. PostHog receives only an internal account ID — no names, email addresses, phone numbers, customer messages or access tokens. To improve the interface we also record how pages are used (session recordings, click and scroll heatmaps): customer details, names, email addresses and everything typed into form fields are hidden in the browser before anything is sent, so recordings show only the layout and the interface. Recordings are kept for 30 days. Waitlist form entries are not sent to PostHog.</li>
 </ul>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">How we use it</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">How we use it</h2>
 <ul>
 <li>To reply to and follow up with a pro's customers in that pro's name, using only the services and prices the pro sets.</li>
 <li>To alert the pro when a customer is ready to book, and to show results in the pro's dashboard, including jobs the pro marks as booked.</li>
 <li>To run, secure and improve the service, and to contact pros about their account.</li>
 </ul>
 <p>We do not sell personal information, and we do not use one pro's customer data for any other pro or for our own marketing.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">AI-drafted replies</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">AI-drafted replies</h2>
 <p>ProsBros can use an AI model to write the replies and follow-ups it sends in a pro's name. To draft a reply, we send the AI provider only what the reply needs: the pro's business name (and first name, only if the pro chooses to sign replies with it) and service category, the pro's prices, notes and reply settings (work days and hours, earliest booking time, service area, things never to promise, tone), the customer's request and answers to Thumbtack's request questions (we keep those answers only for this), the customer's first name, city, state and ZIP code, and the messages in that conversation. We remove phone numbers and email addresses from that text first, and we never send the last name Thumbtack gives us.</p>
 <p>The AI model is Anthropic's Claude, reached through the Claude API (see Service providers below). We use this data only to draft replies for that pro, and we do not allow it to be used to train AI models. We keep a record of each AI request (which model, when, and how much text it used) to run and price the service, but not the text itself; it stays after a pro disconnects, without any link to the lead.</p>
 <p>Every draft is checked before it goes out: for example, it may only quote prices from the pro's own price list, and only offer days from the pro's schedule, and we block contact details and links in drafted replies; if a draft fails a check, ProsBros sends the pro's standard message instead. During a pro's first week, if the pro has alerts turned on, the pro can review, edit or skip each first reply before it is sent.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Text messages (SMS)</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Text messages (SMS)</h2>
 <p>We send text messages only to people who agreed to receive them. <strong>ProsBros Alerts</strong> are texts to a pro about their own leads (for example, "a customer replied — your turn", "Bro's reply is ready to check" or "did you book this job?"). A pro turns them on by entering a mobile number and checking the consent box on the Alerts page of their ProsBros account; consent is not a condition of purchase. Message frequency varies with the pro's lead volume. Message and data rates may apply. Reply STOP to opt out at any time and HELP for help, or turn alerts off on the Alerts page.</p>
-<p>When you reply to a ProsBros alert by text, we send your reply to that customer on Thumbtack as your message, in your name; we do not keep the text of your reply, and replies like "Y", "N" or "T" only record whether you booked the job. Answering by text works only after you confirm your number with a code we text to it.</p>
+<p>When you reply to a ProsBros alert by text, we send your reply to that customer on Thumbtack as your message, in your name. We keep it only as part of that Thumbtack conversation, like any reply; replies like "Y", "N" or "T" only record whether you booked the job. Answering by text works only after you confirm your number with a code we text to it.</p>
 <p>We store the mobile number, the time of consent and opt-outs to deliver alerts and to prove consent. Mobile numbers, SMS opt-in data and consent are never shared with or sold to third parties or affiliates for marketing or promotional purposes; they are shared only with our SMS provider (Twilio) to deliver the messages.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Service providers (sub-processors)</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Service providers (sub-processors)</h2>
 <p>These companies process data for us only to run ProsBros, under contracts that limit their use of it. We may also disclose information if required by law.</p>
 <ul>
 <li><strong>Hetzner (US, Ashburn, Virginia):</strong> hosts our servers and database.</li>
+<li><strong>Google:</strong> Google sign-in, only if you choose it: we get your name and e-mail address.</li>
 <li><strong>Anthropic (Claude API):</strong> drafts replies. To write a reply, we send the job details, the customer's first name and the conversation to Anthropic's Claude API. Anthropic processes this only to return the reply and does not use API data to train its models by default. We never send customer last names, phone numbers or e-mail addresses.</li>
 <li><strong>Stripe:</strong> payments and billing. Card details go to Stripe; we never store full card numbers.</li>
 <li><strong>Twilio:</strong> sends ProsBros Alerts texts to the pro and receives the pro's text replies. Alert texts can name the customer's first name and the job, never the customer's messages.</li>
@@ -75,7 +76,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <li><strong>PostHog (US):</strong> product analytics, with masking. It gets an internal account ID, never names, e-mail addresses, phone numbers or customer messages, and form fields and customer details are hidden in the browser before anything is sent (see What we collect).</li>
 <li><strong>Backups:</strong> an encrypted backup storage provider in the US. Backups are encrypted before they leave our server and are deleted after 5 days.</li>
 </ul>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Retention and deletion</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Retention and deletion</h2>
 <ul>
 <li><strong>While you use ProsBros:</strong> we keep your account and the Thumbtack data we need to answer your leads.</li>
 <li><strong>Disconnect:</strong> when a pro disconnects Thumbtack (in ProsBros or in Thumbtack), we delete the data we received from Thumbtack and the related customer data right away, and always within 5 business days. We do the same when Thumbtack asks us to.</li>
@@ -84,13 +85,13 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <li><strong>Your account:</strong> disconnecting Thumbtack keeps your ProsBros account (login, settings, billing). To delete the account, email <a href="mailto:hello@prosbros.app">hello@prosbros.app</a>.</li>
 <li>We keep data longer only where the law requires it. Pros can disconnect ProsBros at any time from their Thumbtack account or from ours.</li>
 </ul>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Your rights</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Your rights</h2>
 <p>You can ask to access, correct or delete your personal information, including under the California Consumer Privacy Act. Email <a href="mailto:hello@prosbros.app">hello@prosbros.app</a> and we will respond within 30 days.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Security</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Security</h2>
 <p>Data is encrypted in transit, access tokens are stored encrypted, and access is limited to people who need it to run the service.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Children</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Children</h2>
 <p>ProsBros is a business tool and is not directed to children under 13.</p>
-<h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin: 36px 0 8px">Changes and contact</h2>
+<h2 style="font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 24px; margin: 36px 0 8px">Changes and contact</h2>
 <p>We will post changes here and update the date above. Questions: <a href="mailto:hello@prosbros.app">hello@prosbros.app</a>.</p>
 </main>
 <footer style="max-width: 860px; margin: 0 auto; padding: 0 24px 48px; font-size: 13px; color: #4B5563">© 2026 ProsBros, a product of Flowsell, Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@prosbros.app">hello@prosbros.app</a><br>Not affiliated with or endorsed by Thumbtack, Inc. Thumbtack is a trademark of Thumbtack, Inc.</footer>
