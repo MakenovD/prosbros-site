@@ -479,7 +479,7 @@ def head(L):
     ld = [
         {"@context": "https://schema.org", "@type": "Organization", "name": "ProsBros", "url": BASE, "logo": BASE + "/icon-512.png", "email": "hello@prosbros.app", "slogan": "Every Pro Needs a Bro", "parentOrganization": {"@type": "Organization", "name": "Flowsell, Inc."}},
         {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ProsBros", "url": url, "inLanguage": L['code'], "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": html.unescape(L['desc']),
-         "offers": [{"@type": "Offer", "name": p['name'], "price": p['price'].strip('$'), "priceCurrency": "USD"} for p in L['plans']]},
+         "offers": [{"@type": "Offer", "name": p['name'], "price": p['price'].strip('$'), "priceCurrency": "USD"} for p in L['plans'] if not p.get('soon')]},
         {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": L['code'], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L['faq']]},
     ]
     return f'''<!doctype html>
@@ -610,7 +610,13 @@ def body(L):
         per = '' if pl['price'] == '$0' else f'<span class="per"> {L["per"]}</span>'
         badge = f'<span class="badge2">{pl["badge"]}</span>' if pl.get('badge') else ''
         items = ''.join(f'<li>{x}</li>' for x in pl['items'])
-        plans.append(f'<div class="plan {pl["kind"]} rv{" d" + str(i) if i else ""}"{" data-top" if pl["kind"] == "top" else ""}><div class="plan-h"><h3>{pl["name"]}</h3>{badge}</div><p><span class="amt">{pl["price"]}</span>{per}</p><ul>{items}</ul><a class="btn {btn}" href="#audit">{pl["cta"]}</a></div>')
+        soon = pl.get('soon')
+        if soon:  # not built yet: shown with its price, but the button only asks to be told when it launches
+            badge = f'<span class="badge2 soon">{soon}</span>'
+            href = f'mailto:hello@prosbros.app?subject={pl["name"].replace(" ", "%20")}%20-%20notify%20me'
+        else:
+            href = '#audit'
+        plans.append(f'<div class="plan {pl["kind"]}{" is-soon" if soon else ""} rv{" d" + str(i) if i else ""}"{" data-top" if pl["kind"] == "top" else ""}><div class="plan-h"><h3>{pl["name"]}</h3>{badge}</div><p><span class="amt">{pl["price"]}</span>{per}</p><ul>{items}</ul><a class="btn {btn}" href="{href}">{pl["cta"]}</a></div>')
     dots = ''.join('<i></i>' for _ in L['plans'])
     o.append(f'''<section id="pricing" class="price"><div class="wrap">
 <div class="price-h rv"><h2 class="h2">{L['price_h2']}</h2><p class="lead">{L['price_p']}</p></div>

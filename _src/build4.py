@@ -11,12 +11,14 @@ CSS_ADD = """
 .safe b{color:#fff;font-weight:600}
 @media (min-width:761px){.steps{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:clamp(40px,4.6vw,66px)}}
 @media (min-width:761px) and (max-width:1080px){.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}}
+.badge2.soon{background:#E7E5E4;color:#57534E}
+.plan.is-soon ul{opacity:.55}.plan.is-soon .amt{opacity:.7}
 @media (max-width:760px){.bridge{font-size:17px;padding-bottom:6px}.safe{font-size:13px}}
 """
 
 
 def page(L):
-    h = head(L).replace("site_version:'v2'", "site_version:'v4'").replace("landing_variant:'v2'", "landing_variant:'v4'").replace('site.css?v=2', 'site.css?v=4')
+    h = head(L).replace("site_version:'v2'", "site_version:'v4'").replace("landing_variant:'v2'", "landing_variant:'v4'").replace('site.css?v=2', 'site.css?v=5')
     b = body(L)
     X = EXTRA[L['code']]
     b = b.replace('<p class="wrap src">', f'<p class="wrap bridge">{L["bridge"]}</p><p class="wrap src">', 1)

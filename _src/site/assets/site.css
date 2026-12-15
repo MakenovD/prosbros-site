@@ -461,4 +461,6 @@ form button:disabled{opacity:.7;cursor:default}
 .safe b{color:#fff;font-weight:600}
 @media (min-width:761px){.steps{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:clamp(40px,4.6vw,66px)}}
 @media (min-width:761px) and (max-width:1080px){.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}}
+.badge2.soon{background:#E7E5E4;color:#57534E}
+.plan.is-soon ul{opacity:.55}.plan.is-soon .amt{opacity:.7}
 @media (max-width:760px){.bridge{font-size:17px;padding-bottom:6px}.safe{font-size:13px}}
