@@ -37,11 +37,12 @@ V4 = {
            dict(name='First Reply + Second Shot', price='$149', badge='FULL PLAN', items=['Answers every new lead in minutes, day or night', 'Follow-ups at 2 hrs / next day / 3 days', "Texts you when they're ready to book", 'Quotes only your rates', 'See jobs and dollars it brought in'], cta='Start free trial', kind='top'),
            dict(name='Plus Texts', price='$249', items=['Everything in First Reply + Second Shot', 'Texts customers who said OK — 300 texts/month included', 'Follows up by text when the Thumbtack chat goes quiet', 'Quick quotes from your rate sheet'], cta='Get notified', kind='plain', soon='Coming soon'),
            dict(name='Crew', price='$499', items=['Everything in Plus Texts', 'More than one account or location', 'One inbox for you and your office person', 'Priority help in US hours'], cta='Get notified', kind='plain', soon='Coming soon')],
-    faq_setup=('How long to get set up?', 'Once your pilot spot opens, about 10 minutes: connect Thumbtack, check your rates, and Bro takes your next lead. Want a hand? Book a free 15-minute call.'),
+    faq_setup=('How long to get set up?', 'About 10 minutes, on your own: sign up, connect Thumbtack, start the free trial, add your prices, and Bro takes your next lead. Need a hand? Email hello@prosbros.app.'),
     faq_old=('What about my old Thumbtack leads?', "Thumbtack's partner connection only shows leads that come in after you connect, so Bro starts with your next one. Past customers whose numbers you have can get a text later — only if they agreed to texts."),
     audit_h2='Stop losing leads you already paid for',
-    audit_p="Join the pilot: Bro answers your new Thumbtack leads for 7 days, free (card required, no charge for 7 days). You'll see how many customers it saved. We set up every pro by hand, so spots open in small batches. Leave your info and we'll send your link.",
-    audit_list=['No password', 'Nothing goes out without your OK', 'Cancel anytime'],
+    audit_p='Bro answers your new Thumbtack leads for 7 days, free. A card is required, with no charge for 7 days. You set it up yourself on your phone in about 10 minutes.',
+    audit_list=['No password to remember', 'You can pause Bro anytime', 'Cancel anytime'],
+    start_steps=['Sign up with Google or your email', 'Connect Thumbtack and pick your plan', 'Add your prices, hours and area', 'Bro answers your next lead'],
     chip2='Quiet lead followed up', hl='a second shot',
  ),
  'es': dict(
@@ -74,11 +75,12 @@ V4 = {
            dict(name='First Reply + Second Shot', price='$149', badge='COMPLETO', items=['Contesta cada lead nuevo en minutos, de día o de noche', 'Seguimiento a las 2 h / al otro día / a los 3 días', 'Te textea cuando ya quieren agendar', 'Solo da tus precios', 'Ves los jales y la lana que trajo'], cta='Empieza la prueba gratis', kind='top'),
            dict(name='Plus Texts', price='$249', items=['Todo lo de First Reply + Second Shot', 'Textos a clientes que dijeron que sí — 300 textos al mes incluidos', 'Seguimiento por texto cuando la plática en Thumbtack se calla', 'Cotizaciones rápidas con tu lista de precios'], cta='Avísame', kind='plain', soon='Próximamente'),
            dict(name='Crew', price='$499', items=['Todo lo de Plus Texts', 'Más de una cuenta o ubicación', 'Un solo inbox para ti y tu persona de oficina', 'Ayuda prioritaria en horario de EE. UU.'], cta='Avísame', kind='plain', soon='Próximamente')],
-    faq_setup=('¿Cuánto tardo en configurarlo?', 'Cuando se abra tu lugar en el piloto, unos 10 minutos: conectas Thumbtack, checas tus precios y Bro toma tu próximo lead. ¿Quieres ayuda? Agenda una llamada gratis de 15 minutos.'),
+    faq_setup=('¿Cuánto tardo en configurarlo?', 'Unos 10 minutos, por tu cuenta: te registras, conectas Thumbtack, empiezas la prueba gratis, pones tus precios y Bro toma tu próximo lead. ¿Necesitas ayuda? Escribe a hello@prosbros.app.'),
     faq_old=('¿Y mis leads viejos de Thumbtack?', 'La conexión de socios de Thumbtack solo muestra los leads que llegan después de conectar, así que Bro empieza con el próximo. A clientes de antes cuyo número tengas se les puede textear más adelante — solo si aceptaron recibir textos.'),
     audit_h2='Deja de perder leads que ya pagaste',
-    audit_p='Únete al piloto: Bro contesta tus leads nuevos de Thumbtack por 7 días, gratis (se pide tarjeta, sin cobro por 7 días). Vas a ver cuántos clientes salvó. Configuramos a cada pro a mano, por eso abrimos lugares en tandas chicas. Déjanos tus datos y te mandamos tu link.',
-    audit_list=['Sin password', 'Nada sale sin tu OK', 'Cancelas cuando quieras'],
+    audit_p='Bro contesta tus leads nuevos de Thumbtack por 7 días, gratis. Se pide tarjeta, sin cobro por 7 días. Lo configuras tú mismo desde tu teléfono en unos 10 minutos.',
+    audit_list=['Sin password que recordar', 'Puedes pausar a Bro cuando quieras', 'Cancelas cuando quieras'],
+    start_steps=['Regístrate con Google o tu email', 'Conecta Thumbtack y escoge tu plan', 'Pon tus precios, horario y zona', 'Bro contesta tu próximo lead'],
     chip2='Seguimiento a lead callado', hl='segunda oportunidad',
  ),
  'ru': dict(
@@ -111,11 +113,12 @@ V4 = {
            dict(name='First Reply + Second Shot', price='$149', badge='ПОЛНЫЙ', items=['Отвечает на каждый новый лид за минуты, днём и ночью', 'Дожим через 2 ч / на следующий день / через 3 дня', 'Кидает тебе текст, когда кастомер готов', 'Называет только твои цены', 'Видно заказы и доллары, которые принесло'], cta='Попробовать бесплатно', kind='top'),
            dict(name='Plus Texts', price='$249', items=['Всё из First Reply + Second Shot', 'Тексты кастомерам, которые согласились — 300 SMS в месяц включено', 'Дожим по SMS, когда переписка в Thumbtack заглохла', 'Быстрые эстимейты по твоему прайсу'], cta='Сообщить мне', kind='plain', soon='Скоро'),
            dict(name='Crew', price='$499', items=['Всё из Plus Texts', 'Несколько аккаунтов или локаций', 'Один инбокс для тебя и диспетчера', 'Приоритетная поддержка в часы США'], cta='Сообщить мне', kind='plain', soon='Скоро')],
-    faq_setup=('Сколько времени на настройку?', 'Когда откроется твоё место в пилоте — минут 10: подключаешь Thumbtack, проверяешь прайс, и Bro берёт твой следующий лид. Нужна помощь? Запишись на бесплатный звонок на 15 минут.'),
+    faq_setup=('Сколько времени на настройку?', 'Минут 10, всё сам: регистрируешься, подключаешь Thumbtack, включаешь пробный период, добавляешь цены — и Bro берёт твой следующий лид. Нужна помощь? Пиши на hello@prosbros.app.'),
     faq_old=('А мои старые лиды в Thumbtack?', 'Партнёрское подключение Thumbtack показывает только лиды, которые пришли после подключения, поэтому Bro начинает со следующего. Старым кастомерам, чьи номера у тебя есть, можно будет написать по SMS позже — только если они согласились на тексты.'),
     audit_h2='Хватит терять лиды, за которые ты уже заплатил',
-    audit_p='Вступай в пилот: Bro 7 дней бесплатно отвечает на твои новые лиды из Thumbtack (нужна карта, 7 дней без списаний). Увидишь, скольких кастомеров он спас. Каждого мастера настраиваем вручную, поэтому открываем места небольшими партиями. Оставь контакты — пришлём ссылку.',
-    audit_list=['Без пароля', 'Без твоего ОК ничего не уходит', 'Отменить можно в любой момент'],
+    audit_p='Bro 7 дней бесплатно отвечает на твои новые лиды из Thumbtack. Нужна карта, 7 дней без списаний. Всё настраиваешь сам с телефона минут за 10.',
+    audit_list=['Пароль не нужен', 'Bro можно поставить на паузу когда угодно', 'Отменить можно в любой момент'],
+    start_steps=['Зарегистрируйся через Google или email', 'Подключи Thumbtack и выбери тариф', 'Добавь цены, часы и район', 'Bro ответит на следующий лид'],
     chip2='Дожал замолчавшего', hl='второй шанс',
  ),
  'uk': dict(
@@ -148,17 +151,18 @@ V4 = {
            dict(name='First Reply + Second Shot', price='$149', badge='ПОВНИЙ', items=['Відповідає на кожен новий лід за хвилини, удень і вночі', 'Дотиск через 2 год / наступного дня / через 3 дні', 'Кидає тобі текст, коли кастомер готовий', 'Називає лише твої ціни', 'Видно замовлення й долари, які принесло'], cta='Спробувати безкоштовно', kind='top'),
            dict(name='Plus Texts', price='$249', items=['Усе з First Reply + Second Shot', 'Тексти кастомерам, які погодилися — 300 SMS на місяць включено', 'Дотиск по SMS, коли переписка в Thumbtack заглухла', 'Швидкі естимейти за твоїм прайсом'], cta='Повідомити мене', kind='plain', soon='Незабаром'),
            dict(name='Crew', price='$499', items=['Усе з Plus Texts', 'Кілька акаунтів або локацій', 'Один інбокс для тебе й диспетчера', 'Пріоритетна підтримка в години США'], cta='Повідомити мене', kind='plain', soon='Незабаром')],
-    faq_setup=('Скільки часу на налаштування?', 'Коли відкриється твоє місце в пілоті — хвилин 10: підключаєш Thumbtack, перевіряєш прайс, і Bro бере твій наступний лід. Потрібна допомога? Запишися на безкоштовний дзвінок на 15 хвилин.'),
+    faq_setup=('Скільки часу на налаштування?', 'Хвилин 10, усе сам: реєструєшся, підключаєш Thumbtack, вмикаєш пробний період, додаєш ціни — і Bro бере твій наступний лід. Потрібна допомога? Пиши на hello@prosbros.app.'),
     faq_old=('А мої старі ліди в Thumbtack?', 'Партнерське підключення Thumbtack показує лише ліди, що прийшли після підключення, тому Bro починає з наступного. Старим кастомерам, чиї номери в тебе є, можна буде написати по SMS пізніше — лише якщо вони погодилися на тексти.'),
     audit_h2='Годі втрачати ліди, за які ти вже заплатив',
-    audit_p='Вступай у пілот: Bro 7 днів безкоштовно відповідає на твої нові ліди з Thumbtack (потрібна картка, 7 днів без списань). Побачиш, скількох кастомерів він урятував. Кожного майстра налаштовуємо вручну, тому відкриваємо місця невеликими партіями. Залиш контакти — надішлемо посилання.',
-    audit_list=['Без пароля', 'Без твого ОК нічого не йде', 'Скасувати можна будь-коли'],
+    audit_p='Bro 7 днів безкоштовно відповідає на твої нові ліди з Thumbtack. Потрібна картка, 7 днів без списань. Усе налаштовуєш сам із телефона хвилин за 10.',
+    audit_list=['Пароль не потрібен', 'Bro можна поставити на паузу будь-коли', 'Скасувати можна будь-коли'],
+    start_steps=['Зареєструйся через Google або email', 'Підключи Thumbtack і обери тариф', 'Додай ціни, години та район', 'Bro відповість на наступний лід'],
     chip2='Дотиснув того, хто замовк', hl='другий шанс',
  ),
 }
 
 SIMPLE = ['title', 'desc', 'nav_cta', 'nav_cta_short', 'h1', 'sub', 'cta1', 'sticky', 'f_btn', 'bridge', 'pilot_p',
-          'how_h2', 'how', 'feat', 'price_p', 'plans', 'audit_h2', 'audit_p', 'audit_list', 'feat_h2', 'f_sms']
+          'how_h2', 'how', 'feat', 'price_p', 'plans', 'audit_h2', 'audit_p', 'audit_list', 'start_steps', 'feat_h2', 'f_sms']
 
 
 def apply():

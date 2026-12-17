@@ -546,7 +546,7 @@ def body(L):
 <nav class="nav" aria-label="Main">
 <a class="l" href="#how">{L['nav'][0]}</a><a class="l" href="#pricing">{L['nav'][1]}</a><a class="l" href="#faq">{L['nav'][2]}</a>
 {lang_menu(L)}
-<a class="btn btn-brand" href="#audit"><span class="cta-full">{L['nav_cta']}</span><span class="cta-short">{L['nav_cta_short']}</span></a>
+<a class="btn btn-brand" href="/login?lang={L['code']}"><span class="cta-full">{L['nav_cta']}</span><span class="cta-short">{L['nav_cta_short']}</span></a>
 </nav></div></header>
 <main>''')
     h1 = L['h1'].replace(X['h1_hl'], f'<span class="hl">{X["h1_hl"]}</span>', 1)
@@ -559,7 +559,7 @@ def body(L):
 <span class="badge rv"><span class="pulse"></span>{X['badge']}</span>
 <h1 class="rv d1">{h1}</h1>
 <p class="sub rv d2">{L['sub']}</p>
-<div class="ctas rv d3"><a class="btn btn-brand" href="#audit" id="hero-cta">{L['cta1']} {svg(ARROW, 18, '#fff')}</a><a class="btn btn-ghost" href="#demo">{svg(PLAY, 16, '#fff')} {X['cta2']}</a></div>
+<div class="ctas rv d3"><a class="btn btn-brand" href="/login?lang={L['code']}" id="hero-cta">{L['cta1']} {svg(ARROW, 18, '#fff')}</a><a class="btn btn-ghost" href="#demo">{svg(PLAY, 16, '#fff')} {X['cta2']}</a></div>
 <ul class="trust rv d3">{trust}</ul>
 <div class="mproof"><span class="ic">{svg(CAL, 18, '#fff')}</span><div><b>{X['notif_t']}</b><small>{X['notif_d']}</small></div><span class="tag">{svg(BOLT, 13, '#FFB27A')}{X['chip1']}</span></div>
 </div>
@@ -594,7 +594,7 @@ def body(L):
     qs = ''.join(f'<button type="button" class="q" data-i="{i}" aria-pressed="false">{html.escape(q)}{svg(ARROW, 18, "#fff")}</button>' for i, (q, a) in enumerate(DEMO))
     o.append(f'''<section id="demo" class="demo dark"><div class="wrap">
 <div class="demo-l rv"><p class="eyebrow">{X['demo_eyebrow']}</p><h2 class="h2">{X['demo_h2']}</h2><p class="lead">{X['demo_p']}</p><p class="ctrl">{svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>', 20, '#FFB27A')}{X['ctrl']}</p><div class="qs" role="group">{qs}</div><p class="demo-note">{X['demo_note']}</p></div>
-<div class="win rv d2"><div class="win-h"><i></i><i></i><i></i><span>{X['demo_bro']}</span></div><div class="log" id="log" aria-live="polite"><p class="empty">{X['demo_start']}</p></div><div class="win-cta"><a class="btn btn-brand" href="#audit">{X['demo_cta']} {svg(ARROW, 18, '#fff')}</a></div></div>
+<div class="win rv d2"><div class="win-h"><i></i><i></i><i></i><span>{X['demo_bro']}</span></div><div class="log" id="log" aria-live="polite"><p class="empty">{X['demo_start']}</p></div><div class="win-cta"><a class="btn btn-brand" href="/login?lang={L['code']}">{X['demo_cta']} {svg(ARROW, 18, '#fff')}</a></div></div>
 </div></section>''')
     feats = ''.join(f'<div class="fi rv{" d" + str(i % 3) if i % 3 else ""}"><button type="button" class="fi-h" aria-expanded="false"><span class="ico">{svg(ICONS[i], 24)}</span><h3>{t}</h3><span class="chev">{chev}</span></button><p>{d}</p></div>' for i, (t, d) in enumerate(L['feat']))
     o.append(f'<section class="feat"><div class="wrap"><h2 class="h2 rv">{L["feat_h2"]}</h2><p class="feat-hint">{L["feat_hint"]}</p><div class="feat-g">{feats}</div></div></section>')
@@ -615,7 +615,7 @@ def body(L):
             badge = f'<span class="badge2 soon">{soon}</span>'
             href = f'mailto:hello@prosbros.app?subject={pl["name"].replace(" ", "%20")}%20-%20notify%20me'
         else:
-            href = '#audit'
+            href = f'/login?lang={L["code"]}'  # self-serve sign-up in the app
         plans.append(f'<div class="plan {pl["kind"]}{" is-soon" if soon else ""} rv{" d" + str(i) if i else ""}"{" data-top" if pl["kind"] == "top" else ""}><div class="plan-h"><h3>{pl["name"]}</h3>{badge}</div><p><span class="amt">{pl["price"]}</span>{per}</p><ul>{items}</ul><a class="btn {btn}" href="{href}">{pl["cta"]}</a></div>')
     dots = ''.join('<i></i>' for _ in L['plans'])
     o.append(f'''<section id="pricing" class="price"><div class="wrap">
@@ -628,35 +628,24 @@ def body(L):
     qas = ''.join(f'<details class="qa"{" open" if i == 0 else ""}><summary><h3>{q}</h3><span class="chev">{chev}</span></summary><p>{a}</p></details>' for i, (q, a) in enumerate(L['faq']))
     o.append(f'<section id="faq" class="faq"><div class="wrap"><h2 class="h2 rv">{L["faq_h2"]}</h2><div class="faq-l">{qas}</div></div></section>')
     al = ''.join(f'<li>{x}</li>' for x in L['audit_list'])
-    opts = f'<option value="" selected>{X["f_choose"]}</option>' + ''.join(f'<option>{op}</option>' for op in L['f_opts'])
+    steps = ''.join(f'<li>{x}</li>' for x in L['start_steps'])
     o.append(f'''<section id="audit" class="audit"><div class="wrap">
 <div class="audit-l rv"><h2>{L['audit_h2']}</h2><p>{L['audit_p']}</p><ul>{al}</ul></div>
-<form id="waitlist" class="rv d2" aria-label="{L['f_btn']}" data-done="{L['f_done']}">
-<div class="f"><label for="f-name">{L['f_name']}</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
-<div class="f"><label for="f-biz">{L['f_biz']}</label><input id="f-biz" name="business" type="text" autocomplete="organization"></div>
-<div class="f2"><div class="f"><label for="f-email">{L['f_email']}</label><input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email"></div>
-<div class="f"><label for="f-phone">{L['f_phone']}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div></div>
-<div class="f"><label for="f-leads">{L['f_leads']}</label><select id="f-leads" name="leads_per_month">{opts}</select></div>
-<div class="chk"><input id="f-sms" name="sms_opt_in" type="checkbox"><label for="f-sms">{L['f_sms']}</label></div>
-<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<button type="submit">{L['f_btn']}</button>
-<p id="waitlist-ok" role="status">{L['f_ok']}</p>
-</form></div></section>
+<div class="start rv d2"><ol>{steps}</ol><a class="btn btn-brand" href="/login?lang={L['code']}" id="final-cta">{L['f_btn']} {svg(ARROW, 18, '#fff')}</a></div></div></section>
 </main>''')
     o.append(f'''<footer class="ftr"><div class="wrap">
 <img src="/assets/logo-notag-dark.svg" alt="ProsBros" width="188" height="57">
 <p>© 2026 ProsBros · <a href="/privacy">{L['privacy']}</a> · <a href="/terms">{L['terms']}</a>{L['legal_lang']} · <a href="mailto:hello@prosbros.app">hello@prosbros.app</a></p>
 <p>{L['footer_legal']}</p>
 </div></footer>
-<div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-brand" href="#audit" tabindex="-1">{L['sticky']}</a></div>''')
+<div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-brand" href="/login?lang={L['code']}" tabindex="-1">{L['sticky']}</a></div>''')
     demo_json = json.dumps({'a': [a for q, a in DEMO], 'q': [q for q, a in DEMO], 't': X['demo_tags'], 'you': X['demo_you'], 'bro': X['demo_bro']}, ensure_ascii=False)
     o.append(f'<script id="demo-data" type="application/json">{demo_json}</script>')
     return '\n'.join(o)
 
-JS = r"""<script>window.SIGNUP_URL='https://script.google.com/macros/s/AKfycbztYv8yAHyx6XuHL0YxAkPHzfOkV-wTxPOzFWAAKcNIBzgt4GQ1XJ9VNIGehiwFCas/exec';</script>
-<script>
+JS = r"""<script>
 (function(){
-// referral: ?ref=<code> is remembered on this device, shown as a banner for known partners, and sent with the signup
+// referral: ?ref=<code> is remembered on this device, shown as a banner for known partners, and passed to the app's sign-up
 var PARTNERS={eduard:{n:'Eduard',b:'HandyGurus, Los Angeles'}};
 var RT={en:'{n} ({b}) invited you: 14 days free, card required, no charge for 14 days. Plus a founding price of $99/mo for life: first 20 pros only, until Dec 31.',
 ru:'Вас пригласил {n} ({b}): 14 дней бесплатно, нужна карта, 14 дней без списаний. И цена основателя $99/мес навсегда: только первые 20 мастеров, до 31 декабря.',
@@ -666,6 +655,8 @@ var ref=null;
 try{var m=location.search.match(/[?&]ref=([a-z0-9_-]{2,32})/i);if(m){ref=m[1].toLowerCase();try{localStorage.setItem('pb_ref',ref);}catch(e){}}else{try{ref=localStorage.getItem('pb_ref');}catch(e){}}}catch(e){}
 window.PB_REF=ref;
 if(ref){
+ // the invite goes along to the sign-up: the app gives the 14-day trial and the founding price by this code
+ document.querySelectorAll('a[href^="/login"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href')+'&ref='+encodeURIComponent(ref));});
  document.querySelectorAll('.lang a').forEach(function(a){try{var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',ref);a.setAttribute('href',u.pathname+u.search);}catch(e){}});
  var P=PARTNERS[ref];
  if(P){var lg=(document.documentElement.lang||'en').slice(0,2),bn=document.createElement('div');bn.className='refbar';bn.setAttribute('role','note');bn.textContent=(RT[lg]||RT.en).replace('{n}',P.n).replace('{b}',P.b);document.body.insertBefore(bn,document.body.firstChild);}
@@ -709,15 +700,6 @@ new IntersectionObserver(function(e){heroOut=!e[0].isIntersecting&&e[0].bounding
 new IntersectionObserver(function(e){auditIn=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -30% 0px'}).observe(audit);}
 // language menu
 document.addEventListener('click',function(e){document.querySelectorAll('.lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
-// waitlist
-var f=document.getElementById('waitlist');
-f.addEventListener('submit',function(e){e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v;});d.sms_opt_in=!!f.querySelector('#f-sms').checked;d.site_lang=document.documentElement.lang;
-var payload=new URLSearchParams();Object.keys(d).forEach(function(k){payload.append(k,d[k]);});payload.append('page',location.href);payload.append('referrer',(ref?'ref:'+ref+(document.referrer?' | ':''):'')+(document.referrer||''));if(ref){d.ref=ref;}
-if(window.SIGNUP_URL&&!d.website){try{fetch(window.SIGNUP_URL,{method:'POST',mode:'no-cors',body:payload,keepalive:true});}catch(err){}}
-if(d.website){return;}
-delete d.website;
-try{posthog.capture('waitlist_signup',{leads_per_month:String(d.leads_per_month||'').slice(0,20),sms_opt_in:d.sms_opt_in,site_lang:d.site_lang,has_business:!!d.business,partner:!!ref});}catch(err){}
-var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent=f.dataset.done;document.getElementById('waitlist-ok').style.display='block';});
 })();
 </script>"""
 
