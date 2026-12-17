@@ -10,10 +10,10 @@ V4 = {
  'en': dict(
     feat_h2='From new lead to job on the calendar', f_sms='Text me about my free trial. Msg &amp; data rates may apply. Reply STOP to opt out. Optional.',
     title='ProsBros — Every Thumbtack lead answered in minutes, every quiet one followed up',
-    desc="ProsBros answers your new Thumbtack leads in minutes while you're on a job, follows up when customers go quiet, and hands you the ones ready to book — your prices, your words, your OK. For handymen, cleaners, movers and other home-service pros.",
+    desc="ProsBros answers your new Thumbtack leads in minutes while you're on a job, follows up when customers go quiet, and hands you the ones ready to book — your prices, your words, your rules. For handymen, cleaners, movers and other home-service pros.",
     nav_cta='Try it free', nav_cta_short='Try free',
     h1='Every lead you pay for gets an answer — and a second shot.',
-    sub="Bro answers new Thumbtack leads in minutes while you're on a job, follows up when customers go quiet, and hands you the ones ready to book. Your prices. Your words. Your OK.",
+    sub="Bro answers new Thumbtack leads in minutes while you're on a job, follows up when customers go quiet, and hands you the ones ready to book. Your prices. Your words. Your rules.",
     cta1='Get 7 days free', sticky='Get 7 days free', f_btn='Get 7 days free',
     stat3=('12 of 15', 'customers who asked about a real job in our pilot never got an answer.'),
     bridge="So every lead you don't answer fast is money you already spent.",
@@ -48,10 +48,10 @@ V4 = {
  'es': dict(
     feat_h2='Del lead nuevo al jale en tu calendario', f_sms='Mándame textos (SMS) sobre mi prueba gratis. Pueden aplicar cargos por mensajes y datos. Responde STOP para darte de baja. Opcional.',
     title='ProsBros — Cada lead de Thumbtack contestado en minutos y con seguimiento',
-    desc='ProsBros contesta tus leads nuevos de Thumbtack en minutos mientras estás en el jale, le da seguimiento a los clientes que dejan de contestar y te pasa los que ya quieren agendar — con tus precios, tus palabras y tu OK. Para handymen, limpieza, mudanzas y todos los pros.',
+    desc='ProsBros contesta tus leads nuevos de Thumbtack en minutos mientras estás en el jale, le da seguimiento a los clientes que dejan de contestar y te pasa los que ya quieren agendar — con tus precios, tus palabras y tus reglas. Para handymen, limpieza, mudanzas y todos los pros.',
     nav_cta='Pruébalo gratis', nav_cta_short='Gratis',
     h1='Cada lead que pagas: respuesta rápida y segunda oportunidad.',
-    sub='Bro contesta tus leads nuevos de Thumbtack en minutos mientras estás en el jale, le da seguimiento a los clientes que se quedan callados y te pasa los que ya quieren agendar. Tus precios. Tus palabras. Tu OK.',
+    sub='Bro contesta tus leads nuevos de Thumbtack en minutos mientras estás en el jale, le da seguimiento a los clientes que se quedan callados y te pasa los que ya quieren agendar. Tus precios. Tus palabras. Tus reglas.',
     cta1='Prueba 7 días gratis', sticky='Prueba 7 días gratis', f_btn='Prueba 7 días gratis',
     stat3=('12 de 15', 'clientes que preguntaron por un jale de verdad en nuestra prueba nunca recibieron respuesta.'),
     bridge='O sea: cada lead que no contestas rápido es lana que ya gastaste.',
@@ -86,10 +86,10 @@ V4 = {
  'ru': dict(
     feat_h2='От нового лида до заказа в календаре', f_sms='Пишите мне тексты (SMS) про пробный период. Может взиматься плата за сообщения и данные. Ответь STOP, чтобы отписаться. Необязательно.',
     title='ProsBros — ответ на каждый лид из Thumbtack за минуты и дожим тех, кто замолчал',
-    desc='ProsBros отвечает на новые лиды из Thumbtack за минуты, пока ты на объекте, дожимает кастомеров, которые замолчали, и передаёт тебе тех, кто готов записаться — по твоим ценам, твоими словами, с твоего ОК. Для хендименов, клининга, мувинга и других мастеров.',
+    desc='ProsBros отвечает на новые лиды из Thumbtack за минуты, пока ты на объекте, дожимает кастомеров, которые замолчали, и передаёт тебе тех, кто готов записаться — по твоим ценам, твоими словами, по твоим правилам. Для хендименов, клининга, мувинга и других мастеров.',
     nav_cta='Попробовать бесплатно', nav_cta_short='Бесплатно',
     h1='Каждый оплаченный лид — ответ за минуты и второй шанс.',
-    sub='Bro отвечает на новые лиды из Thumbtack за минуты, пока ты на объекте, дожимает тех, кто замолчал, и передаёт тебе тех, кто готов записаться. Твои цены. Твои слова. Твоё ОК.',
+    sub='Bro отвечает на новые лиды из Thumbtack за минуты, пока ты на объекте, дожимает тех, кто замолчал, и передаёт тебе тех, кто готов записаться. Твои цены. Твои слова. Твои правила.',
     cta1='7 дней бесплатно', sticky='7 дней бесплатно', f_btn='Получить 7 дней бесплатно',
     stat3=('12 из 15', 'кастомеров, которые в нашем пилоте спросили про реальный заказ, так и не дождались ответа.'),
     bridge='То есть каждый лид, на который ты не ответил быстро, — это бабки, которые ты уже потратил.',
@@ -124,10 +124,10 @@ V4 = {
  'uk': dict(
     feat_h2='Від нового ліда до замовлення в календарі', f_sms='Пишіть мені тексти (SMS) про пробний період. Може стягуватися плата за повідомлення й дані. Відповідай STOP, щоб відписатися. Необов’язково.',
     title='ProsBros — відповідь на кожен лід із Thumbtack за хвилини й дотиск тих, хто замовк',
-    desc='ProsBros відповідає на нові ліди з Thumbtack за хвилини, поки ти на об’єкті, дотискає кастомерів, які замовкли, і передає тобі тих, хто готовий записатися — за твоїми цінами, твоїми словами, з твого ОК. Для хендименів, клінінгу, мувінгу та інших майстрів.',
+    desc='ProsBros відповідає на нові ліди з Thumbtack за хвилини, поки ти на об’єкті, дотискає кастомерів, які замовкли, і передає тобі тих, хто готовий записатися — за твоїми цінами, твоїми словами, за твоїми правилами. Для хендименів, клінінгу, мувінгу та інших майстрів.',
     nav_cta='Спробувати безкоштовно', nav_cta_short='Безкоштовно',
     h1='Кожен оплачений лід — відповідь за хвилини й другий шанс.',
-    sub='Bro відповідає на нові ліди з Thumbtack за хвилини, поки ти на об’єкті, дотискає тих, хто замовк, і передає тобі тих, хто готовий записатися. Твої ціни. Твої слова. Твоє ОК.',
+    sub='Bro відповідає на нові ліди з Thumbtack за хвилини, поки ти на об’єкті, дотискає тих, хто замовк, і передає тобі тих, хто готовий записатися. Твої ціни. Твої слова. Твої правила.',
     cta1='7 днів безкоштовно', sticky='7 днів безкоштовно', f_btn='Отримати 7 днів безкоштовно',
     stat3=('12 із 15', 'кастомерів, які в нашому пілоті спитали про справжнє замовлення, так і не дочекалися відповіді.'),
     bridge='Тобто кожен лід, на який ти не відповів швидко, — це кеш, який ти вже витратив.',
@@ -165,6 +165,12 @@ SIMPLE = ['title', 'desc', 'nav_cta', 'nav_cta_short', 'h1', 'sub', 'cta1', 'sti
           'how_h2', 'how', 'feat', 'price_p', 'plans', 'audit_h2', 'audit_p', 'audit_list', 'start_steps', 'feat_h2', 'f_sms']
 
 
+CTRL = {'en': 'Your prices. Your rules. Pause anytime.', 'es': 'Tus precios. Tus reglas. Lo pausas cuando quieras.',
+        'ru': 'Твои цены. Твои правила. Пауза в любой момент.', 'uk': 'Твої ціни. Твої правила. Пауза будь-коли.'}
+BADGE = {'en': 'For Thumbtack pros · set up in about 10 minutes', 'es': 'Para pros de Thumbtack · listo en unos 10 minutos',
+         'ru': 'Для мастеров на Thumbtack · настройка минут 10', 'uk': 'Для майстрів на Thumbtack · налаштування хвилин 10'}
+
+
 def apply():
     i18n_v3.apply()  # keeps the v3 pieces that still hold: safety line, compare columns, FAQ additions
     for L in LANGS:
@@ -185,5 +191,12 @@ def apply():
         L['faq'] = faq
         X = EXTRA[L['code']]
         X['h1_hl'] = v['hl']
+        # Open sign-up, and Bro answers on its own: no "pilot spots", no "nothing goes out without your OK".
+        X['badge'] = BADGE[L['code']]
+        X['ctrl'] = CTRL[L['code']]
+        # Production access to the partner API was granted on 2026-12-16.
+        for note in (' (approval in progress)', ' (la aprobación va en proceso)', ' (одобрение в процессе)', ' (схвалення в процесі)'):
+            L['safe'] = L['safe'].replace(note, '')
+        L['trust'] = list(v['audit_list'])
         X['chip2'] = v['chip2']
         assert v['hl'] in L['h1']
